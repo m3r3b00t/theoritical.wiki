@@ -36,18 +36,20 @@ Crafted ICMP timestamp msg also can be used to OS fingerprinting.
 Assume attacker taken control of gateway1, now he spoof dest IP and send TCP SYN to src IP. src IP will send SYN-ACK to dest-IP through gateway2, meanwhile by spoofing gateway2 IP attacker send ICMP route redirect msg to send further pkts of dest IP to gateway1
 and src-IP will adopt this and send all further pkts through gateway1 its a MITM attack.
 
-ICMP info messages:
+**ICMP info messages:**
 Sending oversized packets or fragments with some missing. Target host may crash or freeze if not handled properly.
 
-ICMP router discovery messages:
+**ICMP router discovery messages:**
 In IPv6 links, hosts after startup sends router solicitation msg to find out router connected to the link.
 An attacker responds with router advertisement msg and say that I'm your router.
 Now hosts traffic will pass through attacker machine, possible attacks MITM, sniffing, DoS on host.
 
-ICMP flood:
+**ICMP flood:**
+
 **ICMP echo request:**
 Send too many echo requests from multiple/single src to victim, target will be busy in responding. Result is DoS.
-**Smurf attack: **
+
+**Smurf attack:**
 Is intelligent attack where attacks find some intermediate network who responds to network broadcast address.
 Attacker spoof target IP and send multiple ICMP echo requests to network broadcast address, now victim will be flooded with replies from 
 multiple hosts in that network. Result is DoS on victim.
