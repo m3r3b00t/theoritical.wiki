@@ -52,7 +52,7 @@ Is intelligent attack where attacks find some intermediate network who responds 
 Attacker spoof target IP and send multiple ICMP echo requests to network broadcast address, now victim will be flooded with replies from 
 multiple hosts in that network. Result is DoS on victim.
 
-ICMP Tunneling:
+## ICMP Tunneling:
 Data exfiltration using ICMP request 8, reply 0 messages.
 It is used for covert communications between victim (server) and attacker (client). In DDoS this will be used
 to issue commands to compromised hosts to attack on target.
