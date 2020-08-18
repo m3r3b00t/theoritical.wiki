@@ -2,13 +2,12 @@
 
 It sits between application and transport layer. Responsible for privacy and reliability (using TCP).
 
-client sends supported versions, cipher suites, session_id, random_c to server
-servers responds with selected version, cipher, random_s, certificate_s, request_for_client cert*
-client validates certificate_s and generate pre-master key and encrypt with pub_key_s and send to server along with cert_c*.
-Now both server, client creates session keys and further communication is done with symmetric encryption.
-Client sends finished.
-
-Server responds with finished.
+* client sends supported versions, cipher suites, session_id, random_c to server
+* servers responds with selected version, cipher, random_s, certificate_s, request_for_client cert*
+* client validates certificate_s and generate pre-master key and encrypt with pub_key_s and send to server along with cert_c*.
+* Now both server, client creates session keys and further communication is done with symmetric encryption.
+* Client sends finished.
+* Server responds with finished.
 
 * client_data_enc_key
 * server_data_enc_key
