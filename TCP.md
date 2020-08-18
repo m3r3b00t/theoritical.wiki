@@ -28,15 +28,19 @@ There are no real way to stop it completely.
 **Increase backlog size:**
 Basically increase TCP buffers. But other things like search may be bottle neck and if attacker sends more
 requests then back to square 1.
+
 **Block IP addresses:**
 If someone is sending more than expected SYNs just block them, if attacker sends from other spoofed IPs then
 again back to square 1.
+
 **Reduce TCP timer for half-connections:**
 Idea is to recycle half-connections by not waiting for long time. if attacker increase frequency then same issue.
+
 **Use SYN cache:**
 Create a hash using some secret bits in SYN packets and sip, dip, sport, sport of segment and store in hash table.
 Once connection is completed then only allocate TCB. This is effective but increase time to establish connection due to change 
 in processing path. If there is data in SYN then server cannot ack to data client has to retransmit data.
+
 **Use SYN cookie:**
 In syn-recived state server can take all must required data and put it in its sequence number and send SYNs-ack.
 When client respond with ACK retrieve data and allocate TCB.
