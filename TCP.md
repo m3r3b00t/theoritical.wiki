@@ -1,3 +1,8 @@
+**TCP:**
+A layer 4 transmission protocol to transport data to other side process using IP as transport l3 mechanism.
+TCP is connection Oriented protocol offers reliability, flow control, congestion control, 
+For data sent it expects Ack, if not received in sometime it retries for multiple times before give up.
+
 **TCP Fast open:** 
 `A quicker way to open successive TCP connection with server. Client send TFO cookie and data along with SYN so that server can start`
 `data transmission with out finishing 3 way and shake. We save 1 RTT delay.`
@@ -45,4 +50,19 @@ in processing path. If there is data in SYN then server cannot ack to data clien
 In syn-recived state server can take all must required data and put it in its sequence number and send SYNs-ack.
 When client respond with ACK retrieve data and allocate TCB.
 
+TCP flags explained:
+
+PSH: send data immediately don't wait to fill full segment in TCP buffer. If it is waiting for acks to receive then data may
+not be pushed.
+
+URG: Send data urgently don't wait till all ACKs are arrived. Rarely used option.
+
+FIN: To indicate close connection, both sides need to exchange FINs to close connection.
+
+ACK: Acknowledgement to other end that packet is received.
+
+SYN: Used in initial handshake to communicate ISN.
+
+RST: Abnormal connection termination when some unrecoverable error occurs, example some TCP host received SYNACK though
+it didn't send any SYN packet it responds with RST immediately.
 
